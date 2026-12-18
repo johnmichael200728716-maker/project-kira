@@ -5,76 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Project Kira — Happy 18th Birthday</title>
   <style>
- /* Kira Gallery - materialize from air */
-/* Umbrella / arc bloom sa ibabaw ng sunflower (kaliwang bahagi) */
-/* Refined brick rack sa left side — ka-vibe ng message card sa kanan */
-.kira-gallery {
-  position: fixed;
-  left: 20px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 30;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 12px;
-  border-radius: 16px;
-  background: linear-gradient(180deg, rgba(20, 13, 36, 0.88), rgba(10, 7, 18, 0.92));
-  border: 1px solid rgba(255, 214, 102, 0.42);
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.65),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-  pointer-events: none;
-}
-
-.kira-fade-img {
-  position: static;
-  display: block;
-  width: 108px;
-  height: 78px;
-  flex: 0 0 auto;
-  object-fit: cover;
-  object-position: center 22%; /* iwas-putol sa ulo/mukha sa loob ng frame */
-  padding: 3px;                /* nagbibigay ng inner mat/frame sa loob ng box */
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 11px;
-  border: 1px solid rgba(255, 214, 102, 0.28);
-  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.65);
-  overflow: hidden;
-  opacity: 0;
-  filter: blur(16px);
-  transform: translateX(-14px);
-  animation: brickReveal 1.5s ease-out forwards;
-}
-
-.kira-fade-img:nth-child(2) {
-  animation-delay: 0.25s;
-}
-
-.kira-fade-img:nth-child(3) {
-  animation-delay: 0.5s;
-}
-
-@keyframes brickReveal {
-  0% {
-    opacity: 0;
-    filter: blur(16px);
-    transform: translateX(-14px);
-  }
-  100% {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateX(0);
-  }
-}
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      
     }
-    
-    
 
     body {
       background-color: #03010a;
@@ -96,6 +31,69 @@
       height: 100vh;
       display: block;
       z-index: 1;
+      touch-action: none;
+    }
+
+    /* Kira Gallery - vertical brick-stack glassmorphism on the left */
+    .kira-gallery {
+      position: fixed;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(20, 13, 36, 0.88), rgba(10, 7, 18, 0.92));
+      border: 1px solid rgba(255, 214, 102, 0.42);
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .kira-fade-img {
+      position: static;
+      display: block;
+      width: 108px;
+      height: 78px;
+      flex: 0 0 auto;
+      object-fit: cover;
+      object-position: center 22%;
+      padding: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 11px;
+      border: 1px solid rgba(255, 214, 102, 0.28);
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      opacity: 0;
+      filter: blur(16px);
+      transform: translateX(-14px);
+      animation: brickReveal 1.5s ease-out forwards;
+    }
+
+    .kira-fade-img:nth-child(2) {
+      animation-delay: 0.25s;
+    }
+
+    .kira-fade-img:nth-child(3) {
+      animation-delay: 0.5s;
+    }
+
+    @keyframes brickReveal {
+      0% {
+        opacity: 0;
+        filter: blur(16px);
+        transform: translateX(-14px);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateX(0);
+      }
     }
 
     /* 1. Galaxy Portal Screen */
@@ -253,6 +251,12 @@
       right: 28px;
       bottom: 66px;
       width: min(375px, calc(100vw - 56px));
+      max-height: min(42vh, 320px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      scrollbar-gutter: stable;
       padding: 18px 20px;
       border-radius: 14px;
       background: rgba(14, 7, 24, 0.78);
@@ -272,6 +276,15 @@
     #letter-card.visible {
       opacity: 1;
       pointer-events: auto;
+    }
+
+    #letter-card::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    #letter-card::-webkit-scrollbar-thumb {
+      background: rgba(255, 214, 102, 0.38);
+      border-radius: 999px;
     }
 
     .cursor-blink {
@@ -313,6 +326,40 @@
     .back-btn:hover {
       background: rgba(255, 185, 20, 0.3);
     }
+
+    /* Mobile layout fixes */
+    @media (max-width: 768px) {
+      .kira-gallery {
+        left: 10px;
+        top: 64px;
+        transform: none;
+        padding: 8px;
+        gap: 6px;
+      }
+
+      .kira-fade-img {
+        width: 74px;
+        height: 56px;
+        padding: 2px;
+      }
+
+      .kira-title {
+        font-size: 0.92rem;
+        letter-spacing: 0.16em;
+        text-align: center;
+        padding: 0 12px;
+      }
+
+      #letter-card {
+        left: 14px;
+        right: 14px;
+        bottom: 64px;
+        width: auto;
+        max-height: 32vh;
+        padding: 14px 16px;
+        font-size: 0.84rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -322,7 +369,10 @@
   <!-- 1. Galaxy Portal Screen -->
   <div id="portal-ui">
     <button type="button" class="portal-btn" id="enter-btn" onclick="openPortal()">ENTER<br />PORTAL</button>
-    <div class="subtitle">[ PROJECT KIRA ]</div>
+    <div class="subtitle">[ Happy Birthday CHE😌 ] </div>
+    <div class="subtitle"> <div>
+      
+    </div>[by john michael nacion]</div>
   </div>
 
   <!-- 2. Casual Birthday Splash Screen -->
@@ -335,7 +385,7 @@
   <!-- 3. Inside Project Kira Scene -->
   <div id="kira-ui">
     <div class="kira-title">[ HAPPY BIRTHDAY CHE😌 ]</div>
-    <div class="kira-hint">HOVER TO SHATTER • DRAG TO TILT</div>
+    <div class="kira-hint">DRAG TO TILT • SCROLL MESSAGE</div>
   </div>
 
   <div id="letter-card">
@@ -343,6 +393,14 @@
   </div>
 
   <button type="button" class="back-btn" id="back-btn" onclick="returnToGalaxy()">RETURN TO GALAXY</button>
+
+  <div class="kira-gallery" aria-label="Kira photo gallery">
+    <img class="kira-fade-img" src="./IMAGE/DIAN.jpeg" alt="Kira 1" />
+    <img class="kira-fade-img" src="./IMAGE/DIAN2.jpeg" alt="Kira 2" />
+    <img class="kira-fade-img" src="./IMAGE/DIAN3.jpeg" alt="Kira 3" />
+  </div>
+
+  <audio id="kiraMusic" src="./Music/The%201975%20-%20About%20You%20(Official).mp3" loop preload="auto"></audio>
 
   <script>
     const canvas = document.getElementById("scene");
@@ -359,12 +417,13 @@
     let t = 0;
     let splashTimeout = null;
     let typeTimer = null;
+    let userScrolledLetter = false;
 
     const BIRTHDAY_MESSAGE =
       "Happy 18th Birthday!\n\n" +
       "Ang wish ko para sa'yo ay matupad mo lahat ng pangarap mo sa buhay. " +
       "Sana lagi kang maging masaya at 'wag na 'wag kang malungkot.\n\n" +
-      "Im always here for you kahit na lagi kang napipikon sakin.\n\n"+
+      "Im always here for you kahit na lagi kang napipikon sakin.\n\n" +
       "If ever need mo ng help kahit kailan, nandito lang ako palagi para sa'yo.";
 
     const LOVE_WORDS = [
@@ -385,9 +444,6 @@
     ];
 
     const mouse = {
-      x: -9999,
-      y: -9999,
-      active: false,
       dragging: false,
       lastX: 0,
       lastY: 0,
@@ -402,32 +458,32 @@
     window.addEventListener("resize", resize);
     resize();
 
-    window.addEventListener("mousemove", (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-      mouse.active = true;
-
-      if (mouse.dragging && mode === "kira") {
-        mouse.dragRotY += (e.clientX - mouse.lastX) * 0.008;
-        mouse.dragRotX += (e.clientY - mouse.lastY) * 0.008;
-      }
-      mouse.lastX = e.clientX;
-      mouse.lastY = e.clientY;
-    });
-
-    canvas.addEventListener("mousedown", (e) => {
+    canvas.addEventListener("pointerdown", (e) => {
+      if (mode !== "kira") return;
       mouse.dragging = true;
       mouse.lastX = e.clientX;
       mouse.lastY = e.clientY;
     });
 
-    window.addEventListener("mouseup", () => {
+    window.addEventListener("pointermove", (e) => {
+      if (!mouse.dragging || mode !== "kira") return;
+      mouse.dragRotY += (e.clientX - mouse.lastX) * 0.008;
+      mouse.dragRotX += (e.clientY - mouse.lastY) * 0.008;
+      mouse.lastX = e.clientX;
+      mouse.lastY = e.clientY;
+    });
+
+    window.addEventListener("pointerup", () => {
       mouse.dragging = false;
     });
 
-    window.addEventListener("mouseleave", () => {
-      mouse.active = false;
+    window.addEventListener("pointercancel", () => {
       mouse.dragging = false;
+    });
+
+    letterCard.addEventListener("scroll", () => {
+      const nearBottom = letterCard.scrollHeight - letterCard.scrollTop - letterCard.clientHeight < 24;
+      userScrolledLetter = !nearBottom;
     });
 
     // --- GALAXY & METEOR SHOWER ---
@@ -498,7 +554,7 @@
       }
     }
 
-    // --- 3D SUNFLOWER ---
+    // --- 3D SUNFLOWER (LOCKED / NO SHATTER) ---
     const wordNodes = [];
     function initSunflowerNodes() {
       wordNodes.length = 0;
@@ -514,8 +570,6 @@
           bx: r * Math.cos(theta),
           by: 0.45 + Math.cos(frac * Math.PI * 0.5) * 0.18,
           bz: r * Math.sin(theta),
-          ox: 0, oy: 0, oz: 0,
-          vx: 0, vy: 0, vz: 0,
           word: LOVE_WORDS[(idx++) % LOVE_WORDS.length],
           part: "center"
         });
@@ -537,8 +591,6 @@
               bx: r * Math.cos(angle),
               by: 0.45 + ring.yLift * (1 - u) + ring.yDroop * Math.pow(u, 1.25) + wave,
               bz: r * Math.sin(angle),
-              ox: 0, oy: 0, oz: 0,
-              vx: 0, vy: 0, vz: 0,
               word: LOVE_WORDS[(idx++) % LOVE_WORDS.length],
               part: "petal"
             });
@@ -552,8 +604,6 @@
           bx: Math.sin(s * 2.5) * 0.08,
           by: 0.36 - s * 1.75,
           bz: Math.cos(s * 2.5) * 0.08,
-          ox: 0, oy: 0, oz: 0,
-          vx: 0, vy: 0, vz: 0,
           word: i % 2 === 0 ? "ALWAYS" : "FOREVER",
           part: "stem"
         });
@@ -571,8 +621,6 @@
             bx: r * Math.cos(lf.angle),
             by: lf.yBase - u * 0.12,
             bz: r * Math.sin(lf.angle),
-            ox: 0, oy: 0, oz: 0,
-            vx: 0, vy: 0, vz: 0,
             word: LOVE_WORDS[(idx++) % LOVE_WORDS.length],
             part: "leaf"
           });
@@ -593,10 +641,11 @@
       ctx.fillStyle = "#050208";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+      const isMobile = canvas.width <= 768;
       const shiftLeft = canvas.width > 820 ? Math.min(150, canvas.width * 0.12) : 0;
       const cx = canvas.width / 2 - shiftLeft;
-      const cy = canvas.height / 2 + 32;
-      const scale = Math.min(canvas.width, canvas.height) * 0.245;
+      const cy = isMobile ? canvas.height * 0.44 : canvas.height / 2 + 32;
+      const scale = Math.min(canvas.width, canvas.height) * (isMobile ? 0.185 : 0.245);
 
       const rotY = t * 0.52 + mouse.dragRotY;
       const rotX = 0.52 + Math.sin(t * 0.35) * 0.1 + mouse.dragRotX;
@@ -617,16 +666,11 @@
       });
 
       const projected = [];
-      const shatterRadius = 145;
 
       wordNodes.forEach((node) => {
-        const curX = node.bx + node.ox;
-        const curY = node.by + node.oy;
-        const curZ = node.bz + node.oz;
-
-        const rx = curX * cosY + curZ * sinY;
-        const rz = -curX * sinY + curZ * cosY;
-        const ry = curY;
+        const rx = node.bx * cosY + node.bz * sinY;
+        const rz = -node.bx * sinY + node.bz * cosY;
+        const ry = node.by;
 
         const ry2 = ry * cosX - rz * sinX;
         const rz2 = ry * sinX + rz * cosX;
@@ -636,34 +680,10 @@
         const px = cx + rx * scale * 2.1 * ooz;
         const py = cy - ry2 * scale * 2.1 * ooz;
 
-        if (mouse.active) {
-          const dx = px - mouse.x;
-          const dy = py - mouse.y;
-          const d = Math.hypot(dx, dy);
-
-          if (d < shatterRadius && d > 0.001) {
-            const force = ((shatterRadius - d) / shatterRadius) * 0.15;
-            node.vx += (dx / d) * force + (-dy / d) * force * 0.35;
-            node.vy += (dy / d) * force + (Math.random() - 0.5) * 0.04;
-            node.vz += (Math.random() - 0.5) * 1.7 * force;
-          }
-        }
-
-        const springK = 0.032;
-        const damping = 0.86;
-        node.vx = (node.vx - node.ox * springK) * damping;
-        node.vy = (node.vy - node.oy * springK) * damping;
-        node.vz = (node.vz - node.oz * springK) * damping;
-
-        node.ox += node.vx;
-        node.oy += node.vy;
-        node.oz += node.vz;
-
         projected.push({
           px, py, z: rz2, ooz,
           word: node.word,
-          part: node.part,
-          scatterMag: Math.hypot(node.ox, node.oy, node.oz)
+          part: node.part
         });
       });
 
@@ -672,7 +692,7 @@
       ctx.textAlign = "center";
       projected.forEach((pt) => {
         const alpha = Math.max(0.32, Math.min(1, pt.ooz * 2.15));
-        const fontSize = Math.max(9, Math.min(17, Math.floor(pt.ooz * 40)));
+        const fontSize = Math.max(8, Math.min(17, Math.floor(pt.ooz * (isMobile ? 31 : 40))));
         ctx.font = `bold ${fontSize}px 'Courier New', monospace`;
 
         if (pt.part === "center") {
@@ -686,7 +706,7 @@
           ctx.shadowColor = "#2ec44d";
         }
 
-        ctx.shadowBlur = pt.scatterMag > 0.2 ? 14 : 8;
+        ctx.shadowBlur = 8;
         ctx.fillText(pt.word, pt.px, pt.py);
       });
       ctx.shadowBlur = 0;
@@ -697,11 +717,17 @@
     function startLetterByLetterTyping() {
       clearInterval(typeTimer);
       typedMessageEl.textContent = "";
+      userScrolledLetter = false;
+      letterCard.scrollTop = 0;
+
       let i = 0;
       typeTimer = setInterval(() => {
         if (i < BIRTHDAY_MESSAGE.length) {
           typedMessageEl.textContent += BIRTHDAY_MESSAGE[i];
           i++;
+          if (!userScrolledLetter) {
+            letterCard.scrollTop = letterCard.scrollHeight;
+          }
         } else {
           clearInterval(typeTimer);
         }
@@ -733,6 +759,7 @@
       clearTimeout(splashTimeout);
       clearInterval(typeTimer);
       typedMessageEl.textContent = "";
+      userScrolledLetter = false;
       mode = "galaxy";
       kiraUI.classList.remove("visible");
       letterCard.classList.remove("visible");
@@ -750,33 +777,23 @@
     }
 
     animate();
-  </script>
-  <audio id="kiraMusic" src="./Music/The%201975%20-%20About%20You%20(Official).mp3" loop preload="auto"></audio>
-<div class="kira-gallery" aria-label="Kira photo gallery">
-  <img class="kira-fade-img" src="./IMAGE/DIAN.jpeg" alt="Kira 1" />
-  <img class="kira-fade-img" src="./IMAGE/DIAN2.jpeg" alt="Kira 2" />
-  <img class="kira-fade-img" src="./IMAGE/DIAN3.jpeg" alt="Kira 3" />
-</div>
 
-<audio id="kiraMusic" src="./Music/The%201975%20-%20About%20You%20(Official).mp3" loop preload="auto"></audio>
+    (() => {
+      const kiraMusic = document.getElementById("kiraMusic");
+      if (!kiraMusic) return;
+      kiraMusic.volume = 0.7;
 
-<script>
-  (() => {
-    const kiraMusic = document.getElementById("kiraMusic");
-    if (!kiraMusic) return;
-    kiraMusic.volume = 0.7;
-
-    const tryPlay = () => kiraMusic.play().catch(() => {});
-    tryPlay();
-
-    const unlock = () => {
+      const tryPlay = () => kiraMusic.play().catch(() => {});
       tryPlay();
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("keydown", unlock);
-    };
-    window.addEventListener("pointerdown", unlock, { once: true });
-    window.addEventListener("keydown", unlock, { once: true });
-  })();
-</script>
+
+      const unlock = () => {
+        tryPlay();
+        window.removeEventListener("pointerdown", unlock);
+        window.removeEventListener("keydown", unlock);
+      };
+      window.addEventListener("pointerdown", unlock, { once: true });
+      window.addEventListener("keydown", unlock, { once: true });
+    })();
+  </script>
 </body>
 </html>
