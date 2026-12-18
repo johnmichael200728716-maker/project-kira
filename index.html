@@ -24,42 +24,99 @@
       user-select: none;
     }
 
+    /* Full-screen clearer photo flash behind the 3D sunflower */
+    #cine-flash-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      overflow: hidden;
+      background: radial-gradient(circle at center, rgba(16, 8, 30, 0.36) 0%, rgba(3, 1, 10, 0.88) 100%);
+    }
+
+    #cine-flash-bg.active {
+      opacity: 1;
+    }
+
+    #cine-flash-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(3, 1, 10, 0.25) 0%, rgba(3, 1, 10, 0.72) 100%);
+      pointer-events: none;
+    }
+
+    #cine-flash-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      opacity: 0;
+      transform: scale(1.02);
+      filter: blur(0.4px) brightness(0.92) contrast(1.1);
+      transition: opacity 0.95s ease, transform 5.2s ease-out;
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.96) 35%, rgba(0, 0, 0, 0.5) 82%, transparent 100%);
+      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.96) 35%, rgba(0, 0, 0, 0.5) 82%, transparent 100%);
+    }
+
+    #cine-flash-img.show {
+      opacity: 0.42;
+      transform: scale(1.09);
+    }
+
+    #cine-flash-img.hide {
+      opacity: 0;
+      transform: scale(1.12);
+    }
+
     canvas {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100vh;
       display: block;
-      z-index: 1;
+      z-index: 3;
       touch-action: none;
     }
 
-    /* Kira Gallery - vertical brick-stack glassmorphism on the left */
+    /* Kira Gallery - infinite cinematic loop (lower-left desktop) */
     .kira-gallery {
       position: fixed;
       left: 20px;
-      top: 50%;
-      transform: translateY(-50%);
+      bottom: 66px;
+      width: 144px;
+      height: min(64vh, 470px);
       z-index: 30;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 12px;
+      overflow: hidden;
+      pointer-events: none;
       border-radius: 16px;
+      padding: 10px;
       background: linear-gradient(180deg, rgba(20, 13, 36, 0.88), rgba(10, 7, 18, 0.92));
       border: 1px solid rgba(255, 214, 102, 0.42);
       box-shadow:
         0 12px 30px rgba(0, 0, 0, 0.65),
         inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-      pointer-events: none;
-      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+
+    .kira-track {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      will-change: transform;
+      animation: kiraScrollDown 36s linear infinite;
     }
 
     .kira-fade-img {
       position: static;
       display: block;
-      width: 108px;
-      height: 78px;
+      width: 100%;
+      height: 86px;
       flex: 0 0 auto;
       object-fit: cover;
       object-position: center 22%;
@@ -68,32 +125,17 @@
       border-radius: 11px;
       border: 1px solid rgba(255, 214, 102, 0.28);
       box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.65);
-      overflow: hidden;
-      opacity: 0;
-      filter: blur(16px);
-      transform: translateX(-14px);
-      animation: brickReveal 1.5s ease-out forwards;
+      animation: cineBreath 5.2s ease-in-out infinite;
     }
 
-    .kira-fade-img:nth-child(2) {
-      animation-delay: 0.25s;
+    @keyframes kiraScrollDown {
+      0% { transform: translateY(-50%); }
+      100% { transform: translateY(0%); }
     }
 
-    .kira-fade-img:nth-child(3) {
-      animation-delay: 0.5s;
-    }
-
-    @keyframes brickReveal {
-      0% {
-        opacity: 0;
-        filter: blur(16px);
-        transform: translateX(-14px);
-      }
-      100% {
-        opacity: 1;
-        filter: blur(0);
-        transform: translateX(0);
-      }
+    @keyframes cineBreath {
+      0%, 100% { filter: brightness(0.92) contrast(1.02); }
+      50% { filter: brightness(1.08) contrast(1.06); }
     }
 
     /* 1. Galaxy Portal Screen */
@@ -143,11 +185,13 @@
     }
 
     .subtitle {
-      margin-top: 22px;
+      margin-top: 14px;
       font-size: 0.85rem;
       letter-spacing: 0.28em;
       color: rgba(255, 235, 175, 0.85);
       text-shadow: 0 0 10px #ffb703;
+      text-align: center;
+      padding: 0 16px;
     }
 
     /* 2. Birthday Splash Screen */
@@ -250,8 +294,8 @@
       position: fixed;
       right: 28px;
       bottom: 66px;
-      width: min(375px, calc(100vw - 56px));
-      max-height: min(42vh, 320px);
+      width: min(390px, calc(100vw - 56px));
+      max-height: min(46vh, 360px);
       overflow-y: auto;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
@@ -259,7 +303,7 @@
       scrollbar-gutter: stable;
       padding: 18px 20px;
       border-radius: 14px;
-      background: rgba(14, 7, 24, 0.78);
+      background: rgba(14, 7, 24, 0.86);
       border: 1px solid rgba(255, 210, 90, 0.38);
       box-shadow: 0 0 30px rgba(255, 180, 20, 0.14), inset 0 0 18px rgba(255, 190, 60, 0.06);
       backdrop-filter: blur(6px);
@@ -329,18 +373,38 @@
 
     /* Mobile layout fixes */
     @media (max-width: 768px) {
+      #cine-flash-img.show {
+        opacity: 0.34;
+      }
+
       .kira-gallery {
-        left: 10px;
+        left: 12px;
+        right: 12px;
         top: 64px;
-        transform: none;
-        padding: 8px;
-        gap: 6px;
+        bottom: auto;
+        width: auto;
+        height: 78px;
+        padding: 6px 8px;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      }
+
+      .kira-track {
+        flex-direction: row;
+        width: max-content;
+        gap: 8px;
+        animation: kiraScrollMobile 40s linear infinite;
       }
 
       .kira-fade-img {
-        width: 74px;
-        height: 56px;
+        width: 96px;
+        height: 64px;
         padding: 2px;
+      }
+
+      @keyframes kiraScrollMobile {
+        0% { transform: translateX(-50%); }
+        100% { transform: translateX(0%); }
       }
 
       .kira-title {
@@ -364,15 +428,17 @@
 </head>
 <body>
 
+  <div id="cine-flash-bg" aria-hidden="true">
+    <img id="cine-flash-img" src="" alt="" />
+  </div>
+
   <canvas id="scene"></canvas>
 
   <!-- 1. Galaxy Portal Screen -->
   <div id="portal-ui">
     <button type="button" class="portal-btn" id="enter-btn" onclick="openPortal()">ENTER<br />PORTAL</button>
-    <div class="subtitle">[ Happy Birthday CHE😌 ] </div>
-    <div class="subtitle"> <div>
-      
-    </div>[by john michael nacion]</div>
+    <div class="subtitle">[ Happy Birthday CHE😌 ]</div>
+    <div class="subtitle">[by john michael nacion]</div>
   </div>
 
   <!-- 2. Casual Birthday Splash Screen -->
@@ -394,10 +460,8 @@
 
   <button type="button" class="back-btn" id="back-btn" onclick="returnToGalaxy()">RETURN TO GALAXY</button>
 
-  <div class="kira-gallery" aria-label="Kira photo gallery">
-    <img class="kira-fade-img" src="./IMAGE/DIAN.jpeg" alt="Kira 1" />
-    <img class="kira-fade-img" src="./IMAGE/DIAN2.jpeg" alt="Kira 2" />
-    <img class="kira-fade-img" src="./IMAGE/DIAN3.jpeg" alt="Kira 3" />
+  <div class="kira-gallery" aria-label="Kira cinematic photo gallery">
+    <div class="kira-track" id="kira-track"></div>
   </div>
 
   <audio id="kiraMusic" src="./Music/The%201975%20-%20About%20You%20(Official).mp3" loop preload="auto"></audio>
@@ -413,18 +477,43 @@
     const typedMessageEl = document.getElementById("typed-message");
     const backBtn = document.getElementById("back-btn");
 
+    const cineFlashBg = document.getElementById("cine-flash-bg");
+    const cineFlashImg = document.getElementById("cine-flash-img");
+
     let mode = "galaxy"; // "galaxy" | "splash" | "kira"
     let t = 0;
     let splashTimeout = null;
     let typeTimer = null;
     let userScrolledLetter = false;
 
+    let flashTimer = null;
+    let flashSwapTimer = null;
+    let flashIndex = 0;
+
+    const KIRA_PHOTOS = [
+      "./IMAGE/DIAN.jpeg",
+      "./IMAGE/DIAN2.jpeg",
+      "./IMAGE/DIAN3.jpeg",
+      "./IMAGE/DIAN4.jpg",
+      "./IMAGE/DIAN5.jpg",
+      "./IMAGE/DIAN6.jpg",
+      "./IMAGE/DIAN7.jpg",
+      "./IMAGE/DIAN8.jpg",
+      "./IMAGE/DIAN9.jpg",
+      "./IMAGE/DIAN10.jpg",
+      "./IMAGE/DIAN11.jpg",
+      "./IMAGE/DIAN12.jpg",
+      "./IMAGE/DIAN13.jpg"
+    ];
+
     const BIRTHDAY_MESSAGE =
-      "Happy 18th Birthday!\n\n" +
-      "Ang wish ko para sa'yo ay matupad mo lahat ng pangarap mo sa buhay. " +
-      "Sana lagi kang maging masaya at 'wag na 'wag kang malungkot.\n\n" +
-      "Im always here for you kahit na lagi kang napipikon sakin.\n\n" +
-      "If ever need mo ng help kahit kailan, nandito lang ako palagi para sa'yo.";
+      "Hi Che, happy 18th birthday sa'yo! I hope masaya ka and sana maging mas masaya ka pa sa buhay mo.\n\n" +
+      "Lagi mong tatandaan, nandito lang ako sumusuporta. 'Pag may kailangan ka, sabihin mo lang sa akin, tutulungan kita—'wag lang pagdating sa pera kasi gipit din ako hanggang ngayon. Pero alam mo naman, ako na 'to: lahat ka tutulungan, kahit saan, kahit sino. Turo mo, suntukin natin. Syempre, kidding aside.\n\n" +
+      "Happy birthday ulit, Che. Wish ko sa'yo na matupad mo lahat ng pangarap mo at maging masaya ka sa buhay. Gusto ko palagi ka dapat masaya, 'wag kang malungkot.\n\n" +
+      "Kapit ka lang sa Diyos kasi ikaw nga nagpakilala sa akin 'dito, 'diba? Pinakilala mo ako sa kanya, nilapit mo ako sa kanya. Kaya hindi ka rin dapat mawawalan ng pag-asa kasi nandiyan siya—gabay mo siya. Ganun dapat 'yung mindset mo. 'Wag kang magpapa-down sa ibang tao; hayaan mo sila. Kapag may problema ka, sabihin mo sa akin, tutulungan kita. At kung walang nakikinig sa'yo sa mundo, nandito lang ako. Sabihan mo ako, ako bahala.\n\n" +
+      "Kaya ko 'to ginawa—wala lang, trip ko lang kasi ang lapit na rin naman akong umalis dito, uuwi na ako sa probinsya. Birthday mo rin at ito na lang ang niregalo ko sa'yo. I hope magustuhan mo 'to at i-treasure mo. Pahalagahan mo 'tong ginawa ko kasi kahit simple lang tingnan, hindi siya simple gawin—mahirap siya gawin.\n\n" +
+      "Wish ko na lang sa'yo ay mag-ingat ka palagi at 'wag mong pababayaan ang sarili mo. 'Pag malungkot ka at kailangan mo ng kasama o tagapakinig, sabihin mo lang sa akin. Pagbutihin mo ang pag-aaral mo, kumain ka sa tamang oras, 'wag kang magpuyat, at iwasan mo na 'yung pagka-Coke mo.\n\n" +
+      "Lahat ng pangarap mo, makamit mo kase after'yan—after 10 years, kailangan nakamit na natin mga pangarap nataing lahat. 'Yun lang Happy Birthday Again che🥰🥳";
 
     const LOVE_WORDS = [
       "HAPPY 18TH",
@@ -638,8 +727,7 @@
     }));
 
     function drawKira() {
-      ctx.fillStyle = "#050208";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       const isMobile = canvas.width <= 768;
       const shiftLeft = canvas.width > 820 ? Math.min(150, canvas.width * 0.12) : 0;
@@ -714,6 +802,45 @@
       t += 0.025;
     }
 
+    function showNextFlashPhoto() {
+      if (mode !== "kira" || !cineFlashImg) return;
+      cineFlashImg.classList.remove("show");
+      cineFlashImg.classList.add("hide");
+
+      clearTimeout(flashSwapTimer);
+      flashSwapTimer = setTimeout(() => {
+        if (mode !== "kira") return;
+        cineFlashImg.src = KIRA_PHOTOS[flashIndex % KIRA_PHOTOS.length];
+        flashIndex++;
+        void cineFlashImg.offsetWidth;
+        cineFlashImg.classList.remove("hide");
+        cineFlashImg.classList.add("show");
+      }, 450);
+    }
+
+    function startCineFlash() {
+      stopCineFlash();
+      if (!cineFlashBg || !cineFlashImg) return;
+      cineFlashBg.classList.add("active");
+      cineFlashImg.src = KIRA_PHOTOS[flashIndex % KIRA_PHOTOS.length];
+      flashIndex++;
+      requestAnimationFrame(() => {
+        cineFlashImg.classList.remove("hide");
+        cineFlashImg.classList.add("show");
+      });
+      flashTimer = setInterval(showNextFlashPhoto, 4200);
+    }
+
+    function stopCineFlash() {
+      clearInterval(flashTimer);
+      clearTimeout(flashSwapTimer);
+      if (cineFlashBg) cineFlashBg.classList.remove("active");
+      if (cineFlashImg) {
+        cineFlashImg.classList.remove("show");
+        cineFlashImg.classList.add("hide");
+      }
+    }
+
     function startLetterByLetterTyping() {
       clearInterval(typeTimer);
       typedMessageEl.textContent = "";
@@ -731,7 +858,7 @@
         } else {
           clearInterval(typeTimer);
         }
-      }, 36);
+      }, 28);
     }
 
     function openPortal() {
@@ -752,12 +879,14 @@
       kiraUI.classList.add("visible");
       letterCard.classList.add("visible");
       backBtn.classList.add("visible");
+      startCineFlash();
       startLetterByLetterTyping();
     }
 
     function returnToGalaxy() {
       clearTimeout(splashTimeout);
       clearInterval(typeTimer);
+      stopCineFlash();
       typedMessageEl.textContent = "";
       userScrolledLetter = false;
       mode = "galaxy";
@@ -779,6 +908,14 @@
     animate();
 
     (() => {
+      const track = document.getElementById("kira-track");
+      if (track) {
+        const looped = [...KIRA_PHOTOS, ...KIRA_PHOTOS];
+        track.innerHTML = looped
+          .map((src, i) => `<img class="kira-fade-img" src="${src}" alt="Kira photo ${i + 1}" loading="lazy" />`)
+          .join("");
+      }
+
       const kiraMusic = document.getElementById("kiraMusic");
       if (!kiraMusic) return;
       kiraMusic.volume = 0.7;
